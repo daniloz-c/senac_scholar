@@ -1,0 +1,22 @@
+import {pool} from '../config/database';
+import {RowDataPacket} from 'mysql2';
+import {save} from '../models/projectModel';
+async function main(){
+ const [[count]]=await pool.query<RowDataPacket[]>('SELECT COUNT(*) total FROM projects');if(count.total){console.log('Há trabalhos cadastrados; a demonstração não foi inserida.');return;}
+ const [areas]=await pool.query<RowDataPacket[]>('SELECT * FROM areas');const [[institution]]=await pool.query<RowDataPacket[]>('SELECT id FROM institutions ORDER BY id LIMIT 1');const [[edition]]=await pool.query<RowDataPacket[]>('SELECT id FROM editions ORDER BY year DESC LIMIT 1');
+ if(!institution||!edition)throw new Error('Execute db:seed antes de db:demo.');
+ const samples=[
+ ['Cultiva: tecnologia que aproxima a cidade da natureza','Sustentabilidade','cultiva','project','Gestão Ambiental','Ana Martins, Lucas Ferreira','horta urbana, comunidade','Uma proposta de acompanhamento de hortas comunitárias para organizar o cuidado com as plantas e compartilhar conhecimentos sobre cultivo sustentável.'],
+ ['Conecta: uma cidade mais acessível para todos','Tecnologia','conecta','project','Análise e Desenvolvimento de Sistemas','Marina Oliveira, Pedro Santos','acessibilidade, inclusão','Uma plataforma colaborativa para mapear a acessibilidade de espaços urbanos e ajudar pessoas a planejar trajetos com mais autonomia e segurança.'],
+ ['Novos olhares para o design circular','Design','design','article','Design Gráfico','Camila Costa, Rafael Almeida','design circular, materiais','Uma investigação ilustrativa sobre o reaproveitamento de materiais no design de produtos e as possibilidades de uma produção mais responsável.'],
+ ['Entre pausas: cuidar de quem estuda','Saúde','saude','project','Estética e Cosmética','Júlia Souza, Bruno Lima','saúde, estudantes','Uma proposta de ações educativas para estimular pausas, movimento e hábitos saudáveis na rotina acadêmica, valorizando o cuidado coletivo.'],
+ ['Pequenos negócios, grandes conexões','Gestão','negocios','project','Administração','Ana Martins, Camila Costa','empreendedorismo, economia local','Um catálogo digital para conectar pequenos empreendedores da comunidade a novos públicos, com ferramentas simples de organização e divulgação.'],
+ ['Aprender fazendo: a sala em movimento','Comunicação','educacao','article','Comunicação','Lucas Ferreira, Júlia Souza','aprendizagem, criatividade','Um estudo demonstrativo sobre práticas de aprendizagem ativa que aproximam teoria e experiência por meio de atividades colaborativas.'],
+ ['Dados abertos para transformar o bairro','Tecnologia','dados','project','Análise e Desenvolvimento de Sistemas','Pedro Santos, Bruno Lima','dados abertos, cidadania','Um painel que apresenta dados públicos de forma acessível para apoiar discussões sobre mobilidade e qualidade de vida no bairro.'],
+ ['Do descarte a novas possibilidades','Sustentabilidade','circular','article','Gestão Ambiental','Marina Oliveira, Rafael Almeida','reciclagem, consumo consciente','Uma análise de alternativas para reduzir resíduos no ambiente acadêmico, com foco em educação ambiental e soluções para o cotidiano.']
+ ];
+ for(const [index,item]of samples.entries()){const [title,areaName,cover,kind,course,authors,keywords,summary]=item;const area=areas.find(row=>row.name===areaName);if(!area)throw new Error('Area ausente: '+areaName);await save({title,summary,kind,course,authors,keywords,unit_course:'Projeto integrador',area_id:area.id,institution_id:institution.id,edition_id:edition.id,status:'published',featured:index<3,cover_url:'/covers/'+cover+'.svg',mentors:'Prof. Carolina Mendes, Prof. André Ribeiro',content:'Este trabalho e seus participantes são fictícios e servem apenas para demonstrar o SenacScholar.\n\nObjetivo\nExplorar formas de aproximar ensino, pesquisa e comunidade.\n\nMetodologia\nA proposta ilustrativa reúne pesquisa bibliográfica, observação e desenvolvimento de protótipos. Nenhum resultado real de pesquisa é reivindicado por esta demonstração.'});}
+ await pool.execute('INSERT IGNORE INTO editions(name,year,description,active) VALUES (?,?,?,FALSE)',['Mostra Senac Scholar 2025',2025,'Edição anterior disponível para consulta.']);
+ console.log('Oito trabalhos fictícios inseridos. Use DEMO_MODE=true para identificar a demonstração.');
+}
+main().catch(error=>{console.error(error.code||error.message);process.exitCode=1;}).finally(()=>pool.end());

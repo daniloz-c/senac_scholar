@@ -1,0 +1,1 @@
+const fs=require('node:fs');const path=require('node:path');for(const file of ['views/home.ejs','views/catalog.ejs','views/detail.ejs','public/styles.css','public/app.js']){if(!fs.existsSync(path.join(__dirname,'..',file)))throw new Error('Arquivo ausente: '+file);}console.log('Templates e arquivos estáticos do frontend disponíveis.');

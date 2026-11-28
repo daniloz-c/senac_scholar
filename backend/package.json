@@ -1,0 +1,46 @@
+{
+  "name": "senac-scholar-backend",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "db:migrate": "tsx src/scripts/migrate.ts",
+    "db:seed": "tsx src/scripts/seed.ts",
+    "db:demo": "tsx src/scripts/demo.ts",
+    "db:start": "node scripts/mysql-local.cjs start",
+    "db:stop": "node scripts/mysql-local.cjs stop",
+    "db:status": "node scripts/mysql-local.cjs status",
+    "db:backup": "tsx src/scripts/backup.ts"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.18.1",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2",
+    "mysql2": "^3.15.3",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@types/ejs": "^3.1.5",
+    "@types/express": "^5.0.0",
+    "@types/express-session": "^1.18.1",
+    "@types/express-mysql-session": "^3.0.4",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "mysql2": "$mysql2"
+  }
+}
