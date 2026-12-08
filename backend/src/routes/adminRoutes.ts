@@ -23,6 +23,8 @@ router.post('/projects',upload.fields([{name:'cover',maxCount:1},{name:'material
 router.get('/projects/:id/edit',c.editPage);
 router.post('/projects/:id',upload.fields([{name:'cover',maxCount:1},{name:'materials',maxCount:10}]),c.save);
 router.post('/projects/:id/delete',requireAdmin,c.remove);
+router.post('/projects/:id/cover/delete',c.removeCover);
+router.post('/projects/:id/files/:fileId/delete',c.removeFile);
 router.get('/editions',requireAdmin,c.editions);router.post('/editions',requireAdmin,c.createEdition);router.post('/editions/:id/activate',requireAdmin,c.setEdition);
 router.get('/areas',requireAdmin,c.areas);router.post('/areas',requireAdmin,c.createArea);router.post('/areas/:id',requireAdmin,c.updateArea);router.post('/areas/:id/delete',requireAdmin,c.deleteArea);
 router.get('/institutions',requireAdmin,c.institutions);router.post('/institutions',requireAdmin,c.createInstitution);router.post('/institutions/:id',requireAdmin,c.updateInstitution);router.post('/institutions/:id/delete',requireAdmin,c.deleteInstitution);

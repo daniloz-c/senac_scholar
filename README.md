@@ -130,6 +130,7 @@ Os comandos `db:start`, `db:stop` e `db:status` controlam a instalação Windows
 | `SESSION_SECRET` | Chave aleatória de sessão, com pelo menos 32 caracteres em produção |
 | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Conta inicial criada pelo seed |
 | `DEMO_MODE` | Exibe aviso de conteúdo fictício quando `true` |
+| `CONTACT_EMAIL` | E-mail exibido na página de contato e usado para pedidos da LGPD; opcional |
 | `MYSQLDUMP_BIN` | Executável ou caminho completo do mysqldump |
 | `NODE_ENV` | `development` ou `production` |
 | `TRUST_PROXY` | `1` somente atrás de um proxy confiável |
@@ -140,7 +141,8 @@ Se alterar a porta, atualize também `APP_ORIGIN`.
 
 ### Consulta pública
 
-- Página de apresentação, áreas, indicadores e trabalhos em destaque.
+- Página de apresentação, objetivos da mostra, áreas, indicadores, trabalhos em destaque e acesso às edições.
+- Páginas de contato e de privacidade (LGPD).
 - Catálogo de projetos e artigos publicados.
 - Busca por título, resumo, autor, curso, instituição, ano e palavras-chave.
 - Filtros combinados por edição, área, curso, ano, tipo e instituição.
@@ -170,7 +172,7 @@ Se alterar a porta, atualize também `APP_ORIGIN`.
 - JPG, PNG e WebP são reprocessados para WebP, com até 1.600 px; PDFs têm a assinatura inicial verificada.
 - A capa e os materiais existentes são mantidos ao editar sem enviar novos arquivos.
 
-Os materiais acumulam entre edições do cadastro. A remoção individual de anexos e a limpeza automática de arquivos órfãos ainda não possuem interface.
+Os materiais acumulam entre edições do cadastro. Na edição do trabalho, a seção **Materiais cadastrados** permite remover a capa ou cada anexo individualmente. Ao remover um anexo, trocar a capa ou excluir o trabalho, os arquivos enviados também são apagados de `backend/uploads/`.
 
 ## Comandos
 
@@ -191,6 +193,7 @@ Os materiais acumulam entre edições do cadastro. A remoção individual de ane
 | Método | Rota | Acesso |
 | --- | --- | --- |
 | GET | `/`, `/projetos`, `/projetos/:id` | Público, somente publicados |
+| GET | `/contato`, `/privacidade` | Público |
 | GET | `/health` | Público, verifica conexão |
 | GET/POST | `/admin/login` | Público, tentativas limitadas |
 | POST | `/admin/logout` | Encerra sessão |
@@ -198,6 +201,7 @@ Os materiais acumulam entre edições do cadastro. A remoção individual de ane
 | GET/POST | `/admin/projects/new`, `/admin/projects` | Formulário e criação, respectivamente |
 | GET/POST | `/admin/projects/:id/edit`, `/admin/projects/:id` | Formulário e atualização, respectivamente |
 | POST | `/admin/projects/:id/delete` | Administrador |
+| POST | `/admin/projects/:id/cover/delete`, `/admin/projects/:id/files/:fileId/delete` | Editor e administrador; remove capa ou anexo |
 | GET/POST | `/admin/areas`, `/admin/institutions`, `/admin/editions`, `/admin/authors`, `/admin/mentors`, `/admin/users` | Administrador |
 
 A aplicação usa formulários e renderização HTML. Não expõe uma API REST separada para um frontend React.
@@ -250,4 +254,4 @@ A publicação no servidor do Senac **não foi realizada**. Ela depende de acess
 - [Análise dos requisitos e pendências](docs/REQUISITOS.md)
 - [Conferências executadas](docs/VALIDACAO.md)
 
-O projeto foi compilado e conferido com MySQL real e navegador Edge. Esses registros não substituem homologação institucional, auditoria de acessibilidade ou avaliação de carga.
+O projeto foi compilado e conferido com MySQL real nos navegadores Edge e Chromium. Esses registros não substituem homologação institucional, auditoria de acessibilidade ou avaliação de carga.

@@ -1,0 +1,14 @@
+<%- include('partials/head',{title:'Contato'}) %><%- include('partials/nav') %>
+<main class="page-shell text-page">
+  <div class="catalog-intro"><span class="eyebrow muted">FALE COM A ORGANIZAÇÃO</span><h1>Contato</h1>
+    <p>Dúvidas sobre a mostra, correções em um trabalho publicado ou pedidos de remoção de dados pessoais podem ser enviados à organização.</p></div>
+  <section class="text-card">
+    <h2>Organização</h2>
+    <p><strong>Faculdade Senac Joinville</strong><br>Joinville, SC</p>
+    <h2>E-mail</h2>
+    <% if(contactEmail){ %><p><a class="text-link" href="mailto:<%= contactEmail %>"><%= contactEmail %></a></p>
+    <% }else{ %><p>O canal de contato ainda será divulgado pela coordenação da mostra.</p><% } %>
+    <p class="muted-copy">Ao escrever, informe o título do trabalho e o que precisa ser alterado. Saiba como tratamos os dados na <a href="/privacidade">política de privacidade</a>.</p>
+  </section>
+</main>
+<%- include('partials/footer') %></body></html>
