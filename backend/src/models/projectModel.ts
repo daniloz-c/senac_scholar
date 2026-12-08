@@ -75,4 +75,24 @@ export async function save(data:Record<string,any>,id?:number){
     await conn.commit();return projectId;
   }catch(error){await conn.rollback();throw error;}finally{conn.release();}
 }
-export async function remove(id:number){await pool.execute('DELETE FROM projects WHERE id=?',[id]);}
+/** Exclui o trabalho e devolve os arquivos enviados que ficaram sem uso, para apagá-los do disco. */
+export async function remove(id:number){
+  const [[project]]=await pool.query<RowDataPacket[]>('SELECT cover_url FROM projects WHERE id=?',[id]);
+  const [files]=await pool.query<RowDataPacket[]>('SELECT file_url FROM project_files WHERE project_id=?',[id]);
+  await pool.execute('DELETE FROM projects WHERE id=?',[id]);
+  return [project?.cover_url,...files.map(file=>file.file_url)].filter(Boolean) as string[];
+}
+/** Remove um material do trabalho e devolve a URL do arquivo removido. */
+export async function removeFile(projectId:number,fileId:number){
+  const [[file]]=await pool.query<RowDataPacket[]>('SELECT file_url FROM project_files WHERE id=? AND project_id=?',[fileId,projectId]);
+  if(!file)return null;
+  await pool.execute('DELETE FROM project_files WHERE id=?',[fileId]);
+  return file.file_url as string;
+}
+/** Retira a capa do trabalho e devolve a URL da capa anterior. */
+export async function removeCover(projectId:number){
+  const [[project]]=await pool.query<RowDataPacket[]>('SELECT cover_url FROM projects WHERE id=?',[projectId]);
+  if(!project?.cover_url)return null;
+  await pool.execute('UPDATE projects SET cover_url=NULL WHERE id=?',[projectId]);
+  return project.cover_url as string;
+}

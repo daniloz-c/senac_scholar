@@ -36,3 +36,30 @@ Durante a conferência foi corrigido o envio de formulários que chegava com ori
 Esta foi uma conferência funcional pontual, não uma suíte automatizada permanente. Não foram executados testes de carga, auditoria formal de acessibilidade, verificação em todos os navegadores, ensaio integral de recuperação do banco ou deploy institucional. A exportação do backup foi conferida; a restauração completa ainda não foi ensaiada.
 
 As capturas de interface estão em [início](imagens/home.png), [catálogo](imagens/catalog.png) e [celular](imagens/mobile.png). Os registros temporários da conferência foram removidos; a carga atual contém oito exemplos publicados.
+
+## Critérios de aceitação (seção 8 do PDF)
+
+Data: 08/12/2026. Ambiente Linux, Node.js 22, MariaDB 10.11 (compatível com o protocolo MySQL) com a carga `db:demo`, Chromium controlado por Playwright. Desktop 1440 × 1000 e celular 390 × 844. O script da conferência ficou fora do repositório.
+
+| Código | Cenário | Resultado observado | Situação |
+| --- | --- | --- | --- |
+| CA01 | Acessar a página inicial | Identificação Senac Joinville, objetivos, total publicado, áreas e edições exibidos | Aprovado |
+| CA02 | Acessar a vitrine | 8 trabalhos publicados listados | Aprovado |
+| CA03 | Selecionar uma área | Filtro "Design" mostrou apenas trabalhos dessa área | Aprovado |
+| CA04 | Pesquisar pelo título | "design circular" retornou o trabalho correspondente | Aprovado |
+| CA05 | Pesquisar pelo nome de um autor | "Ana Martins" retornou os trabalhos dela | Aprovado |
+| CA06 | Abrir um trabalho | Autores, professor responsável, instituição, área, resumo e palavras-chave exibidos | Aprovado |
+| CA07 | Acessar o painel sem autenticação | `/admin` redirecionou para `/admin/login` | Aprovado |
+| CA08 | Cadastrar um trabalho | Trabalho com capa, imagem e PDF salvo e visível na vitrine | Aprovado |
+| CA09 | Editar um trabalho | Novo título exibido na ficha pública | Aprovado |
+| CA10 | Alterar a situação para rascunho | Ficha pública respondeu 404 e o trabalho saiu da vitrine | Aprovado |
+| CA11 | Cadastrar uma nova edição | Edição 2027 disponível no formulário de trabalho | Aprovado |
+| CA12 | Acessar pelo smartphone | Sem rolagem horizontal em início, vitrine, ficha, contato e privacidade | Aprovado |
+
+Conferências adicionais na mesma execução:
+
+- Remoção de anexo PDF e da capa pelo formulário: registros removidos e arquivos apagados de `backend/uploads/`.
+- Exclusão do trabalho: o material restante também foi apagado do disco.
+- `/contato` e `/privacidade` responderam HTTP 200.
+- Menu administrativo exibe "Usuários" corretamente.
+- Nenhum erro de JavaScript no navegador.

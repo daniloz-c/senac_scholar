@@ -65,14 +65,29 @@ export async function save(req:Request,res:Response){
    const url='/uploads/'+file.filename;
    if(file.fieldname==='cover')data.cover_url=url;else materials.push({kind:file.mimetype.startsWith('image/')?'image':'document',url,alt:String(req.body.material_description||file.originalname).slice(0,220)});
   }
-  await projects.save({...data,files:materials},id);res.redirect('/admin/projects');
+  await projects.save({...data,files:materials},id);
+  if(existing?.cover_url&&existing.cover_url!==data.cover_url)await deleteUploads([existing.cover_url]);
+  res.redirect('/admin/projects');
  }catch(error:any){
   await cleanup();
   if(error.status===422)return res.status(422).render('admin/form',{item:{...existing,...data,files:existing?.files||[]},opts,error:error.message});
   throw error;
  }
 }
-export async function remove(req:Request,res:Response){await projects.remove(Number(req.params.id));res.redirect('/admin/projects');}
+// Apaga do disco somente arquivos enviados pelo sistema (/uploads/<nome>), nunca links externos.
+async function deleteUploads(urls:Array<string|null>){
+ const directory=path.resolve(__dirname,'../../uploads');
+ for(const url of urls){const match=/^\/uploads\/([a-f0-9-]+\.(?:webp|png|jpe?g|pdf))$/i.exec(url||'');if(match)await fs.unlink(path.join(directory,match[1])).catch(()=>{});}
+}
+export async function remove(req:Request,res:Response){await deleteUploads(await projects.remove(Number(req.params.id)));res.redirect('/admin/projects');}
+export async function removeFile(req:Request,res:Response){
+ const id=Number(req.params.id);const url=await projects.removeFile(id,Number(req.params.fileId));
+ if(!url)return res.status(404).render('error',{message:'Material não encontrado.'});
+ await deleteUploads([url]);res.redirect('/admin/projects/'+id+'/edit');
+}
+export async function removeCover(req:Request,res:Response){
+ const id=Number(req.params.id);await deleteUploads([await projects.removeCover(id)]);res.redirect('/admin/projects/'+id+'/edit');
+}
 
 export async function editions(_req:Request,res:Response){const {editions}=await projects.options();res.render('admin/editions',{editions});}
 export async function createEdition(req:Request,res:Response){const name=String(req.body.name||'').trim();const year=Number(req.body.year);if(!name||!Number.isInteger(year)||year<2000||year>2200)return res.status(400).render('error',{message:'Informe o nome da edição e um ano válido.'});await pool.execute('INSERT INTO editions(name,year,description) VALUES (?,?,?)',[name,year,String(req.body.description||'').trim()||null]);res.redirect('/admin/editions');}

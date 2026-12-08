@@ -20,7 +20,7 @@ Foi preservada essa arquitetura e organizada a separação física entre `backen
 | RF32–RF35: trabalhos | Criar, editar, excluir e controlar situação | Exclusão apenas pelo administrador |
 | RF36: áreas e subáreas | CRUD de áreas e preenchimento de subárea no trabalho | CRUD próprio de subáreas pendente |
 | RF37–RF38: pessoas/instituições | CRUD de instituições, autores e professores | Vínculos impedem exclusão de pessoa em uso |
-| RF39–RF40: arquivos | Upload real, imagens convertidas em WebP e descrição dos materiais | Sem remoção individual de anexo |
+| RF39–RF40: arquivos | Upload real, imagens convertidas em WebP, descrição dos materiais e remoção individual de capa e anexos | — |
 | RF41: painel | Totais e situação dos trabalhos, áreas e recentes | Sem relatórios exportáveis |
 | RF42–RF47: edições | CRUD, edição ativa, associação e filtro público de histórico | Inicial pública agrega todas; edição ativa não é filtro automático |
 
@@ -47,12 +47,12 @@ Foi preservada essa arquitetura e organizada a separação física entre `backen
 | MySQL | Implementado e executado com MySQL 8.4.13 |
 | Desempenho | Imagens até 1.600 px/WebP e lazy loading; paginação, índices adicionais e teste de carga pendentes |
 | Acessibilidade | Rótulos, descrição de imagens, foco visível, link de salto e movimento reduzido; auditoria formal pendente |
-| Navegadores | Conferência executada no Edge; demais navegadores ainda precisam de homologação |
+| Navegadores | Conferência executada no Edge e no Chromium; Firefox e Safari ainda precisam de homologação |
 | Backup | Exportação SQL e uploads executada; recuperação documentada, sem ensaio integral de restauração |
 | Manutenção | Pastas separadas, scripts, exemplo de ambiente e README |
-| Privacidade | Sem analytics de terceiros; pessoas publicadas no catálogo, sessões MySQL e favoritos locais; política institucional, autorização dos participantes e canal de contato ainda precisam ser definidos |
+| Privacidade | Página `/privacidade` explica dados públicos e internos, cookies e direitos; página `/contato` recebe pedidos de correção e remoção (`CONTACT_EMAIL`). Sem analytics de terceiros. A autorização dos participantes e o e-mail oficial ainda precisam ser definidos pela instituição |
 | Hospedagem Senac | Não publicada; faltam acesso e definição do ambiente |
 
 ## Conclusão
 
-A base atende aos principais fluxos de divulgação e gestão, com MySQL real e interface funcional. **Não deve ser apresentada como cumprimento integral de todos os requisitos.** As diferenças explícitas acima, principalmente subáreas, paginação, ampliação de galeria, privacidade institucional e implantação, precisam ser tratadas na homologação acadêmica.
+A base atende aos principais fluxos de divulgação e gestão, com MySQL real e interface funcional. **Não deve ser apresentada como cumprimento integral de todos os requisitos.** As diferenças explícitas acima, principalmente subáreas, paginação, ampliação de galeria, autorização dos participantes e implantação, precisam ser tratadas na homologação acadêmica.
