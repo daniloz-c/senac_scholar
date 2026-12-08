@@ -2,6 +2,56 @@
 
 Vitrine pública de projetos e artigos acadêmicos da Faculdade Senac Joinville. A navegação usa busca, categorias e cartões como referência de experiência do Airbnb, com identidade visual azul e laranja e ilustrações locais próprias.
 
+## Telas
+
+Capturas feitas com os exemplos fictícios de `npm run db:demo`, em tela de 1280 × 800 e em celular de 390 × 844.
+
+### Área pública
+
+<table>
+<tr>
+<td width="50%"><img src="docs/imagens/telas/home.png" alt="Página inicial"><br><sub>Página inicial</sub></td>
+<td width="50%"><img src="docs/imagens/telas/home-objetivos.png" alt="Objetivos e edições da mostra"><br><sub>Objetivos e edições da mostra</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/imagens/telas/catalogo.png" alt="Vitrine com filtros e contagem por área"><br><sub>Vitrine com filtros e contagem por área</sub></td>
+<td width="50%"><img src="docs/imagens/telas/catalogo-busca.png" alt="Resultado de uma pesquisa"><br><sub>Resultado de uma pesquisa</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/imagens/telas/detalhe.png" alt="Página do trabalho"><br><sub>Página do trabalho</sub></td>
+<td width="50%"><img src="docs/imagens/telas/detalhe-ficha.png" alt="Autores, orientadores, instituição e palavras-chave"><br><sub>Autores, orientadores, instituição e palavras-chave</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/imagens/telas/contato.png" alt="Contato"><br><sub>Contato</sub></td>
+<td width="50%"><img src="docs/imagens/telas/privacidade.png" alt="Privacidade e dados pessoais (LGPD)"><br><sub>Privacidade e dados pessoais (LGPD)</sub></td>
+</tr>
+</table>
+
+### Celular
+
+<p>
+<img src="docs/imagens/telas/mobile-home.png" alt="Celular: Início" width="260">
+<img src="docs/imagens/telas/mobile-catalogo.png" alt="Celular: Vitrine" width="260">
+<img src="docs/imagens/telas/mobile-detalhe.png" alt="Celular: Página do trabalho" width="260">
+</p>
+
+### Área administrativa
+
+<table>
+<tr>
+<td width="50%"><img src="docs/imagens/telas/admin-login.png" alt="Login da área administrativa"><br><sub>Login da área administrativa</sub></td>
+<td width="50%"><img src="docs/imagens/telas/admin-painel.png" alt="Painel com indicadores"><br><sub>Painel com indicadores</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/imagens/telas/admin-trabalhos.png" alt="Lista de trabalhos"><br><sub>Lista de trabalhos</sub></td>
+<td width="50%"><img src="docs/imagens/telas/admin-formulario.png" alt="Cadastro e edição de trabalho"><br><sub>Cadastro e edição de trabalho</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/imagens/telas/admin-edicoes.png" alt="Gerenciamento de edições"><br><sub>Gerenciamento de edições</sub></td>
+<td width="50%"></td>
+</tr>
+</table>
+
 ## Tecnologia e arquitetura
 
 - **Backend:** Node.js, TypeScript, Express 5 e MySQL 8.4.
